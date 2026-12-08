@@ -90,6 +90,37 @@ left on, local Qwen3 models spend their whole token budget thinking and never an
 See [engine/README.md](engine/README.md) for the full list of `SIMFFEE_*` environment
 variables and their defaults.
 
+### History: the Grok API (xAI) at HackMIT
+
+During HackMIT (September 2026, commit `27d8e1c`) Simffee ran on xAI's **Grok** model
+(`grok-4.6`) through the xAI Responses API (`https://api.x.ai/v1`, `XAI_API_KEY`). Grok is a
+model made by xAI. It is not the same as Groq, the hosting service the project uses now.
+
+What Grok did:
+
+- **Customer decisions.** Each simulated customer asked Grok every day whether to visit and
+  what to buy. The answer came back as strict JSON matching a schema. These calls used
+  low reasoning effort.
+- **Translation.** It turned a typed what-if, such as *"a competitor opens across the street
+  on day 4, I open at 6 and add pastries at 30k"*, into a scenario the engine can run. This
+  used high reasoning effort, because low effort missed parts of mixed requests.
+- **Review and narration** for the analyzer, also at high effort.
+
+How it helped:
+
+- It got around the Groq free tier's limits of 250 requests a day and 70k tokens a minute,
+  which had been wasting calls on rate-limit errors.
+- Its reasoning handled Phase B, where a competitor enters the market, with no fallback
+  answers.
+- With low effort for customer decisions, a decision took about 9 s instead of about 60 s.
+  A full competitor what-if finished in about 3 minutes.
+- Requests set `store: False`, so xAI kept no customer data.
+
+The Grok setup was removed only because the **$50 of xAI API credit from HackMIT ran out**,
+not because of how the model performed. The project went back to Groq with Qwen, and later
+added a local Ollama fallback. The xAI transport, its speed tuning and the live results are
+described in [spec/archive/PHASE_B_REPORT.md](spec/archive/PHASE_B_REPORT.md).
+
 ## Project layout
 
 | Path | What's there |

@@ -1,4 +1,4 @@
-"""SPEC_FUNCTIONAL 5 / ROADMAP A3 — the what-if service behind the local API.
+"""SPEC 12 / ROADMAP A3 — the what-if service behind the local API.
 
     translate -> fork from the parent's snapshot -> run N seeds -> analyse -> answer
 
@@ -157,7 +157,7 @@ class WhatIfService:
 
     def whatif(self, text: str, parent: str = "baseline", seeds: list[int] | None = None,
                fresh: bool = False) -> dict[str, Any]:
-        """Free text -> translated scenario -> run -> analysis. SPEC_FUNCTIONAL 5."""
+        """Free text -> translated scenario -> run -> analysis. SPEC 12."""
         t0 = time.monotonic()
         if fresh and self.offline:
             return {"error": "Fresh simulation requires live mode; the API is offline.",

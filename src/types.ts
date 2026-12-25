@@ -1,4 +1,4 @@
-/** Shop ids are data, not a type union: the bundle can carry any shops (SPEC_FUNCTIONAL 6). */
+/** Shop ids are data, not a type union: the bundle can carry any shops (SPEC 6). */
 export type ShopId = string
 export type Choice = ShopId | 'none'
 
@@ -70,7 +70,7 @@ export interface SeedRun {
   coverage?: Coverage
 }
 
-/** One override block, SPEC_FUNCTIONAL 2. */
+/** One override block, SPEC 3.3. */
 export interface Override {
   from_day: number
   shop: ShopId

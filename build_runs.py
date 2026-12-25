@@ -1,10 +1,10 @@
-"""runs/ + data/ -> a runs.json bundle, the one file the frontend reads (BACKEND_PLAN 2.3).
+"""runs/ + data/ -> a runs.json bundle, the one file the frontend reads (BACKEND 2.3).
 
     python3 build_runs.py                                  # fixtures -> public/runs.json
     python3 build_runs.py RUN_DIR --out X.json             # any run directory
     python3 build_runs.py RUN_DIR --seeds 0-2 --out X.json # fewer seeds (3 is the confidence floor)
 
-Scenario-agnostic (SPEC_FUNCTIONAL 6): the scenario set, their labels, which one is the
+Scenario-agnostic (SPEC 6): the scenario set, their labels, which one is the
 baseline / control / what-if, the focus shop, and the run length all come from
 data/scenarios/*.json. Nothing here names a shop or a scenario.
 
@@ -392,7 +392,7 @@ def main():
     print(f"wrote {args.out}  {size / 1024:.0f} KB  "
           f"({len(doc['scenarios'])} scenarios x {len(seeds)} seeds, focus {doc['meta']['focus_shop']})")
     if size > 2_000_000:
-        print("WARNING: over the ~2MB budget (BACKEND_PLAN 4). Ship seed 0 only for what-if branches.")
+        print("WARNING: over the ~2MB budget (BACKEND 4). Ship seed 0 only for what-if branches.")
     return 0
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# BACKEND_PLAN 6.1: `git clone` + one command reproduces public/runs.json with no API key,
+# BACKEND 6.1: `git clone` + one command reproduces public/runs.json with no API key,
 # from the committed cache/. This is that command.
 #
 #   ./tools/build_demo.sh            # offline (the default): replay cache/ -> validate -> runs.json

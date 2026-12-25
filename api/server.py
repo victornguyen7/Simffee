@@ -1,10 +1,10 @@
-"""SPEC_FUNCTIONAL 5 / ROADMAP A3 — the local what-if API. Stdlib only.
+"""SPEC 12 / ROADMAP A3 — the local what-if API. Stdlib only.
 
     python3 -m api.server --library /path/to/promoted/runs --cache /path/to/cache
     python3 -m api.server --library ... --cache ... --offline       # never calls the model
 
     POST /whatif   {"text": "open at 6 and add croissants", "parent": "baseline", "seeds": [0]}
-    POST /run      {"scenario": {...SPEC_FUNCTIONAL 2...}, "seeds": [0]}     # structured, no translation
+    POST /run      {"scenario": {...SPEC 3.3...}, "seeds": [0]}     # structured, no translation
     GET  /library                                                            # promoted bundle summary + live runs
     GET  /runs/<run_id>    # 202 {"status": "running"} while a timed-out run continues;
                            # 200 with the full answer ("done"), an error ("failed"), or just

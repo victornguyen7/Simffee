@@ -1,4 +1,4 @@
-"""Row validator for the frozen trajectory contract (BACKEND_PLAN 2.1).
+"""Row validator for the frozen trajectory contract (BACKEND 2.1).
 
 Runs against fixtures and against B1's real runs/; the contract is the same. The enums
 come from engine/schema.py so there is one definition rather than two that agree today.
@@ -47,7 +47,7 @@ def check_row(r, twins, shops, where, errs):
 
 
 def check_file(path, twins, shops, errs, days=EXPECTED_DAYS):
-    """`days` is the run length this file must cover (SPEC_FUNCTIONAL: per scenario)."""
+    """`days` is the run length this file must cover (SPEC: per scenario)."""
     where = path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
     rows, line_numbers = [], []
     for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):

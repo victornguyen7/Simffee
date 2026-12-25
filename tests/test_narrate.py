@@ -1,4 +1,4 @@
-"""narrate.py against a stubbed transport — no API key needed (BACKEND_PLAN 4).
+"""narrate.py against a stubbed transport — no API key needed (BACKEND 4).
 
     python3 tests/test_narrate.py
 

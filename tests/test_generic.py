@@ -1,4 +1,4 @@
-"""SPEC_FUNCTIONAL 6 — the analyzer and bundle builder must not know any shop or scenario name.
+"""SPEC 6 — the analyzer and bundle builder must not know any shop or scenario name.
 
     python3 tests/test_generic.py
 

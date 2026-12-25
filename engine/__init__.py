@@ -1,1 +1,1 @@
-"""Simffee simulation engine (B1). See spec/SPEC.md and spec/BACKEND_PLAN.md."""
+"""Simffee simulation engine (B1). See docs/spec.md and docs/backend.md."""

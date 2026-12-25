@@ -1,4 +1,4 @@
-"""Fixture generator: schema-valid fake trajectories (BACKEND_PLAN 3, B2 hour 0-1).
+"""Fixture generator: schema-valid fake trajectories (BACKEND 2.1).
 
 Emits the SPEC 7.1 target scenario as scripted rows so the analyzer can be built and
 tested before the engine produces anything. EXPECTED_ANALYSIS below is the oracle the

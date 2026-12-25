@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# B1 hard requirement (BACKEND_PLAN 3, 6.2): the same seed replays byte for byte,
+# B1 hard requirement (BACKEND 6.2): the same seed replays byte for byte,
 # and a fork shares its parent's opening days so the override is the only
 # difference between branches.
 #

@@ -1,5 +1,5 @@
 {
-  "_comment": "SPEC 6.2 / SPEC_FUNCTIONAL 6 — how loudly each kind of change shouts at a founder reading the change list. Price is deliberately loud: it is the first thing anyone blames. Magnitudes are compared, so only ratios matter. `exists_from_day` is a competitor opening: the founder's reflex is \"everyone went to try the new place\", i.e. curiosity.",
+  "_comment": "SPEC 6.2 — how loudly each kind of change shouts at a founder reading the change list. Price is deliberately loud: it is the first thing anyone blames. Magnitudes are compared, so only ratios matter. `exists_from_day` is a competitor opening: the founder's reflex is \"everyone went to try the new place\", i.e. curiosity.",
   "price": {
     "driver": "price",
     "per_fraction": 5.0

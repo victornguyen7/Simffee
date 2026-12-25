@@ -1,7 +1,7 @@
 """Frozen contract between B1 (engine) and B2 (analyzer).
 
 B2 imports this module. Changing anything here is a single commit that touches
-both sides, announced out loud. See spec/BACKEND_PLAN.md section 2.
+both sides, announced out loud. See docs/backend.md section 2.
 """
 
 from __future__ import annotations
@@ -166,7 +166,7 @@ def validate_row(row: dict[str, Any], shop_ids: frozenset[str]) -> list[str]:
     if not -1.0 <= row["valence"] <= 1.0:
         problems.append(f"{where}: valence out of range")
 
-    # Invariants B2 depends on (BACKEND_PLAN 2.1)
+    # Invariants B2 depends on (BACKEND 2.1)
     if row["spent"] is None:
         problems.append(f"{where}: spent is null; use 0")
     elif row["choice"] == "none" and row["spent"] != 0:
@@ -193,7 +193,7 @@ def validate_row(row: dict[str, Any], shop_ids: frozenset[str]) -> list[str]:
 
 def coverage(rows: list[dict[str, Any]], days: int = DAYS) -> dict[str, Any]:
     """Completeness and provenance of a set of rows. `days` is the run length the grid
-    must cover (SPEC_FUNCTIONAL: per scenario, default 7); a shorter run is incomplete."""
+    must cover (SPEC: per scenario, default 7); a shorter run is incomplete."""
     failures = sum(bool(r.get("llm_failed")) for r in rows)
     groups = {(r["scenario"], r["seed"]) for r in rows}
     twins = {r["twin"] for r in rows}

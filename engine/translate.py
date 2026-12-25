@@ -1,4 +1,4 @@
-"""SPEC_FUNCTIONAL 4 / ROADMAP A2 — a sentence becomes a scenario.
+"""SPEC 11 / ROADMAP A2 — a sentence becomes a scenario.
 
 One LLM call picks *actions* from the closed list in data/actions.json and fills their
 values. Everything after that is deterministic: the actions are validated against the

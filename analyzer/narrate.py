@@ -1,7 +1,7 @@
 """SPEC 6.6 — the one LLM call in the analyzer, and the only place prose is generated.
 
 It receives the computed analysis and returns two sentences. It is never allowed to
-produce a number: BACKEND_PLAN 4 requires that a narration containing a digit sequence
+produce a number: BACKEND 4 requires that a narration containing a digit sequence
 absent from its input be rejected and retried once. That check is `unsupported_numbers`
 below, and it is the reason this module exists as its own file rather than a prompt
 inlined in build_runs.

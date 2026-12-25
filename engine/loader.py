@@ -64,7 +64,7 @@ class Scenario:
     parent: str | None
     overrides: list[dict[str, Any]]
     description: str = ""
-    # SPEC_FUNCTIONAL 2 — all optional, all additive. None means "inherit / default".
+    # SPEC 3.3 — all optional, all additive. None means "inherit / default".
     days: int | None = None
     focus_shop: str | None = None
     label: str | None = None

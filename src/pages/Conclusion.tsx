@@ -202,7 +202,7 @@ export default function Conclusion() {
               )}
             </p>
             <a
-              href="https://github.com/victornguyen7/Simffee/blob/main/PROTOCOL.md"
+              href="https://github.com/victornguyen7/Simffee/blob/main/docs/protocol.md"
               target="_blank"
               rel="noreferrer"
             >

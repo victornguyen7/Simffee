@@ -4,7 +4,7 @@ The break is the first day daily sales move at least `threshold` away from the t
 `window`-day average, AND the control arm does not move the same way on the same day.
 That second clause is what stops a market-wide shift being read as our own doing.
 
-Direction-agnostic (SPEC_FUNCTIONAL 6): a drop and a rise are both breaks. `drop` stays
+Direction-agnostic (SPEC 6): a drop and a rise are both breaks. `drop` stays
 in the output as the signed fraction (positive = fell) so v1 readers are unchanged;
 `direction` and `magnitude` are the additive keys.
 """

@@ -211,7 +211,7 @@ def run(
     parent's random stream, so the override is the ONLY difference between the
     two branches (SPEC 5.1).
 
-    `days` None means "what the scenario says" (SPEC_FUNCTIONAL 2); an explicit
+    `days` None means "what the scenario says" (SPEC 3.3); an explicit
     value wins, for diagnostics. `extra` supplies ad-hoc scenarios by id (a
     user's what-if) that are not files under data/scenarios.
     """
@@ -257,7 +257,7 @@ def run(
 
 def _read_rows(out: Path, parent: str, seed: int, before_day: int, as_scenario: str):
     """A fork inherits the parent's earlier days verbatim, relabelled, so every
-    scenario file holds a full twins x days grid (BACKEND_PLAN 2.1)."""
+    scenario file holds a full twins x days grid (BACKEND 2.1)."""
     path = out / parent / f"{seed}.jsonl"
     if not path.exists():
         raise FileNotFoundError(

@@ -1,4 +1,4 @@
-"""Resolve shop state for a given day. SPEC 3.3, SPEC_FUNCTIONAL 2.
+"""Resolve shop state for a given day. SPEC 3.3.
 
 Parent overrides apply first, then the child's, each ordered by from_day.
 An override key may be dotted ("price.latte") to reach into a nested field.

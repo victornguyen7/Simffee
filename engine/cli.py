@@ -3,7 +3,7 @@
     python -m engine.cli --scenario baseline --seeds 0
     python -m engine.cli --scenario baseline --seeds 0-4
     python -m engine.cli --all --seeds 0-4                    # every scenario under data/scenarios, parents first
-    python -m engine.cli --scenario-file my_whatif.json --seeds 0   # an ad-hoc scenario (SPEC_FUNCTIONAL 2)
+    python -m engine.cli --scenario-file my_whatif.json --seeds 0   # an ad-hoc scenario (SPEC 3.3)
 
 Runs with no API key while decide.reappraise is a stub, or with --offline.
 """
@@ -23,7 +23,7 @@ from .loop import RUNS, run, scenario_days
 from .schema import DAYS, SEEDS, coverage, validate_row
 
 # Parents before children: a fork reads its parent's snapshot. Computed from the data
-# directory, no longer a hardcoded list (SPEC_FUNCTIONAL 6).
+# directory, no longer a hardcoded list (SPEC 6).
 ALL_SCENARIOS = discover_scenarios(DATA)
 
 

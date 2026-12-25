@@ -1,4 +1,4 @@
-"""Analyzer against the fixture oracle (BACKEND_PLAN 4, hour 2-4).
+"""Analyzer against the fixture oracle (BACKEND 4).
 
     python3 tests/test_analyzer.py
 

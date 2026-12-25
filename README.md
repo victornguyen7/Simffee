@@ -15,8 +15,7 @@ mechanism is a later opening time, not the price — because the simulation trac
 disruption tolerance, and word-of-mouth per twin instead of one aggregate number.
 
 **Everything here is synthetic.** No real customer data is used or claimed to be
-predictive; see [PROTOCOL.md](PROTOCOL.md) for what a real validation study would look
-like, and [ARCHITECTURE.md](ARCHITECTURE.md) for the full backend/frontend breakdown.
+predictive. See [Documentation](#documentation) for how it works and where it falls short.
 
 ## How it works
 
@@ -29,8 +28,16 @@ like, and [ARCHITECTURE.md](ARCHITECTURE.md) for the full backend/frontend break
   needed) and an interactive what-if flow (type or build a scenario, get back rows,
   mechanism attribution, and cost/coverage info from a local API).
 
-See [spec/SPEC.md](spec/SPEC.md) for the full mechanism spec and
-[engine/README.md](engine/README.md) for engine internals and cache/decision behavior.
+## Documentation
+
+| Document | Read it for |
+| --- | --- |
+| [Spec](docs/spec.md) | How the simulation works, the demo results, and known gaps |
+| [Architecture](docs/architecture.md) | How the pieces fit together, the API, and current limits |
+| [Backend](docs/backend.md) | Commands, configuration, data formats, tests |
+| [Roadmap](docs/roadmap.md) | What is done and what comes next |
+| [Decisions](docs/decisions.md) | Why things are the way they are, and open questions |
+| [Protocol](docs/protocol.md) | How to test the simulation against real people |
 
 ## Quick start
 
@@ -87,7 +94,7 @@ machine, pick a smaller model or point the URL at another machine. On an 8 GB Ma
 2-4 seconds. The fallback's "thinking" is off by default (`SIMFFEE_FALLBACK_REASONING_EFFORT=none`):
 left on, local Qwen3 models spend their whole token budget thinking and never answer.
 
-See [engine/README.md](engine/README.md) for the full list of `SIMFFEE_*` environment
+See [docs/backend.md](docs/backend.md#5-configuration) for the full list of `SIMFFEE_*` environment
 variables and their defaults.
 
 ### History: the Grok API (xAI) at HackMIT
@@ -119,7 +126,7 @@ How it helped:
 The Grok setup was removed only because the **$50 of xAI API credit from HackMIT ran out**,
 not because of how the model performed. The project went back to Groq with Qwen, and later
 added a local Ollama fallback. The xAI transport, its speed tuning and the live results are
-described in [spec/archive/PHASE_B_REPORT.md](spec/archive/PHASE_B_REPORT.md).
+described in [the Phase B report](https://github.com/victornguyen7/Simffee/blob/0afbe44/spec/archive/PHASE_B_REPORT.md).
 
 ## Project layout
 
@@ -132,7 +139,7 @@ described in [spec/archive/PHASE_B_REPORT.md](spec/archive/PHASE_B_REPORT.md).
 | [src/](src) | React/TypeScript frontend (dashboard, playback, what-if UI, town view) |
 | [tools/](tools) | Demo build/serve scripts; determinism, pipeline, bundle, link and cache checks |
 | [tests/](tests) | Python test suite for engine, API, analyzer, translation |
-| [spec/](spec) | Design spec, roadmap, the [audit and fix plan](spec/AUDIT_FIX_PLAN.md); old status reports in [spec/archive/](spec/archive) |
+| [docs/](docs) | All documentation |
 
 ## Running tests
 
@@ -163,11 +170,11 @@ waiting out the daily token quota between attempts.
 Python (stdlib `http.server`, `dataclasses`, OpenAI SDK pointed at Groq's OpenAI-compatible API)
 on the backend; React 19 + TypeScript + Vite on the frontend. No database — everything
 is JSON/JSONL on the local filesystem. Full rationale in
-[ARCHITECTURE.md](ARCHITECTURE.md).
+[docs/architecture.md](docs/architecture.md).
 
 ## Status and known limitations
 
-This is a hackathon-stage demo, not a validated forecasting tool. See the "Known
-modeling decisions still requiring review" section of [engine/README.md](engine/README.md)
-and [PROTOCOL.md](PROTOCOL.md) for what's still open and how a real-world test would be
-run before trusting any of this on a real shop.
+This is a hackathon-stage demo, not a validated forecasting tool. Several levers, including quality
+and new menu items, don't affect customers yet. See the
+[known gaps](docs/spec.md#13-known-gaps-between-the-model-and-reality) and the
+[roadmap](docs/roadmap.md).

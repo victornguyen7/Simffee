@@ -29,9 +29,9 @@ Each participant contributes the same two layers the synthetic twins carry:
   self-report. Date, time, item, amount, and whether they left without buying.
 - **Why** — a 15-minute semi-structured interview, recorded and transcribed. The five questions in
   `data/twins/*.json` stay fixed across participants, because varying them varies the support score
-  in SPEC 6.5 for reasons that have nothing to do with the participant.
+  in [SPEC 6.5](spec.md) for reasons that have nothing to do with the participant.
 
-The mechanism variables are derived from those two layers by the rules in SPEC 3.1. Nobody hand-sets
+The mechanism variables are derived from those two layers by the rules in [SPEC 3.1](spec.md). Nobody hand-sets
 a twin's `habit` or `disruption_threshold`. If a number cannot be derived from the log or the
 transcript, it does not go in.
 
